@@ -1,0 +1,306 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Inas Soummar — Portfolio Design System
+ * Typography: DM Serif Display (Headings) + Inter (Clean Modern Sans for UI/Body) + JetBrains Mono (Code/Badges)
+ * Clean dark background without dots or noise.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Typography */
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion durations */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── DARK MODE (PRIMARY) ─── */
+:root {
+  --radius: 0.75rem;
+
+  /* Surfaces — deep clean dark, no dots */
+  --background: oklch(0.12 0.008 60);         /* #0E0E0C */
+  --foreground: oklch(0.96 0.008 70);         /* #F5F3EF crisp bright off-white */
+  --card: oklch(0.17 0.008 60);               /* #181816 distinct card surface */
+  --card-foreground: oklch(0.96 0.008 70);
+  --popover: oklch(0.17 0.008 60);
+  --popover-foreground: oklch(0.96 0.008 70);
+
+  /* Brand — amber single accent */
+  --primary: oklch(0.67 0.19 48);             /* #EA670C vibrant amber */
+  --primary-foreground: oklch(0.98 0.005 70);
+  --secondary: oklch(0.22 0.008 60);
+  --secondary-foreground: oklch(0.96 0.008 70);
+  --accent: oklch(0.67 0.19 48);
+  --accent-foreground: oklch(0.98 0.005 70);
+
+  --muted: oklch(0.20 0.006 60);
+  --muted-foreground: oklch(0.80 0.012 70);  /* #D4D4D8 / high contrast readable neutral */
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 70);
+
+  --border: oklch(1 0 0 / 12%);              /* clearly visible card borders */
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.67 0.19 48 / 40%);
+
+  /* Rule line color */
+  --rule: oklch(1 0 0 / 12%);
+}
+
+/* ─── LIGHT MODE ─── */
+.light {
+  --background: oklch(0.98 0.006 70);        /* #FAF8F5 warm paper */
+  --foreground: oklch(0.14 0.012 60);        /* #181614 crisp deep black */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.14 0.012 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.14 0.012 60);
+
+  --primary: oklch(0.58 0.19 48);
+  --primary-foreground: oklch(0.98 0.005 70);
+  --secondary: oklch(0.93 0.006 70);
+  --secondary-foreground: oklch(0.14 0.012 60);
+  --accent: oklch(0.58 0.19 48);
+  --accent-foreground: oklch(0.98 0.005 70);
+
+  --muted: oklch(0.92 0.006 70);
+  --muted-foreground: oklch(0.38 0.015 60);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 70);
+
+  --border: oklch(0 0 0 / 12%);
+  --input: oklch(0 0 0 / 10%);
+  --ring: oklch(0.58 0.19 48 / 40%);
+
+  --rule: oklch(0 0 0 / 12%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings use serif display */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Amber selection */
+  ::selection {
+    background: oklch(0.67 0.19 48 / 25%);
+    color: var(--color-foreground);
+  }
+
+  /* Custom scrollbar (subtle) */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 15%);
+    border-radius: 999px;
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: oklch(0 0 0 / 15%);
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ─── UTILITIES ─── */
+
+/* Rule line — section divider */
+@utility rule-line {
+  border-top: 1px solid var(--rule);
+}
+
+/* Mono label — small caps mono for eyebrows/tags */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Accent mono — amber mono label */
+@utility accent-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Metric display — large tabular number */
+@utility metric-display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+/* Card — clean bordered card, distinct background and border */
+@utility lab-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
+}
+
+/* Hover lift for cards */
+@utility card-lift {
+  &:hover {
+    transform: translateY(-3px);
+    border-color: oklch(0.67 0.19 48 / 45%);
+    box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.4), 0 0 0 1px oklch(0.67 0.19 48 / 25%);
+  }
+}
+
+/* Text link with animated underline */
+@utility link-underline {
+  position: relative;
+  text-decoration: none;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background-color: var(--color-primary);
+    transition: width var(--duration-base) var(--ease-out);
+  }
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+/* Focus ring — amber, offset */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Animate marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Ping for availability dot */
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@utility animate-ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Pulse */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@utility animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Spin */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@utility animate-spin {
+  animation: spin 1s linear infinite;
+}
