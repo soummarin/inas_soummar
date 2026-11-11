@@ -49,10 +49,10 @@ export function Hero() {
           >
             <motion.div variants={item} className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="accent-mono text-xs">ESI-SBA · 2022–2027</span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium tracking-wide text-foreground">
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-orange-400">
                 <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                  <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_2px] shadow-emerald-400/70" />
+                  <span className="absolute inset-0 rounded-full bg-orange-400 animate-ping opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_8px_2px] shadow-orange-400/60" />
                 </span>
                 Open to AI / Data Science Internships — Jan 2027
               </span>
