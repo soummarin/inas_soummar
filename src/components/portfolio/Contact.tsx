@@ -20,9 +20,12 @@ export function Contact() {
     const payload = {
       name,
       email,
-      subject: subject || "Portfolio Inquiry",
+      ...(subject ? { subject } : {}),
       message,
-      _subject: `[Portfolio Message] ${subject || "Inquiry"} from ${name}`,
+      _subject: subject
+        ? `[Portfolio] ${subject} - from ${name}`
+        : `[Portfolio] Message from ${name}`,
+      _replyto: email,
       _captcha: "false",
       _template: "table",
     };
@@ -39,6 +42,14 @@ export function Contact() {
 
       const result = await response.json().catch(() => null);
 
+      if (result?.message && result.message.toLowerCase().includes("activation")) {
+        toast.error(
+          "Activation requise (une seule fois) : Regarde tes emails sur inassoummar05@gmail.com et clique sur 'Activate Form' pour débloquer l'envoi direct !",
+          { duration: 10000 },
+        );
+        return;
+      }
+
       if (response.ok && result?.success !== "false") {
         toast.success("Message sent successfully! I'll get back to you soon.");
         form.reset();
@@ -47,13 +58,7 @@ export function Contact() {
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      toast.error("Could not send directly. Opening your email app instead...");
-
-      const mailtoSubject = encodeURIComponent(subject || `Portfolio Message from ${name}`);
-      const mailtoBody = encodeURIComponent(
-        `Hi Inas,\n\n${message}\n\n---\nFrom: ${name} (${email})`,
-      );
-      window.location.href = `mailto:inassoummar05@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+      toast.error("Failed to send message. Please verify your connection and try again.");
     } finally {
       setSending(false);
     }
