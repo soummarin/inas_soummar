@@ -8,7 +8,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      eyebrow="Selected Projects"
+      eyebrow="Projects"
       title="Selected projects."
       description="Each project page covers the problem, the results and the limitations, with a link to the code."
     >

@@ -62,12 +62,12 @@
   --popover-foreground: oklch(0.96 0.008 70);
 
   /* Brand — amber single accent */
-  --primary: oklch(0.67 0.19 48);             /* #EA670C vibrant amber */
-  --primary-foreground: oklch(0.98 0.005 70);
+  --primary: oklch(0.72 0.17 52);
+  --primary-foreground: oklch(0.16 0.01 60);
   --secondary: oklch(0.22 0.008 60);
   --secondary-foreground: oklch(0.96 0.008 70);
-  --accent: oklch(0.67 0.19 48);
-  --accent-foreground: oklch(0.98 0.005 70);
+  --accent: oklch(0.72 0.17 52);
+  --accent-foreground: oklch(0.16 0.01 60);
 
   --muted: oklch(0.20 0.006 60);
   --muted-foreground: oklch(0.80 0.012 70);  /* #D4D4D8 / high contrast readable neutral */
@@ -77,7 +77,7 @@
 
   --border: oklch(1 0 0 / 12%);              /* clearly visible card borders */
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.67 0.19 48 / 40%);
+  --ring: oklch(0.72 0.17 52 / 40%);
 
   /* Rule line color */
   --rule: oklch(1 0 0 / 12%);
@@ -92,11 +92,11 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.14 0.012 60);
 
-  --primary: oklch(0.58 0.19 48);
+  --primary: oklch(0.52 0.15 48);
   --primary-foreground: oklch(0.98 0.005 70);
   --secondary: oklch(0.93 0.006 70);
   --secondary-foreground: oklch(0.14 0.012 60);
-  --accent: oklch(0.58 0.19 48);
+  --accent: oklch(0.52 0.15 48);
   --accent-foreground: oklch(0.98 0.005 70);
 
   --muted: oklch(0.92 0.006 70);
@@ -107,7 +107,7 @@
 
   --border: oklch(0 0 0 / 12%);
   --input: oklch(0 0 0 / 10%);
-  --ring: oklch(0.58 0.19 48 / 40%);
+  --ring: oklch(0.52 0.15 48 / 60%);
 
   --rule: oklch(0 0 0 / 12%);
 }
