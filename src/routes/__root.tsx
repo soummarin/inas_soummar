@@ -4,13 +4,16 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { Toaster } from "sonner";
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { Nav } from "@/components/portfolio/Nav";
 import { Footer } from "@/components/portfolio/Footer";
 import { ThemeProvider, useTheme } from "@/components/portfolio/ThemeProvider";
+import { pageMeta } from "@/data/site";
 
 function NotFoundPage() {
   return (
@@ -86,12 +89,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootInner() {
   const { theme } = useTheme();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    const meta = pageMeta(pathname);
+    document.title = meta?.title ?? "Page not found | Inas Soummar";
+    if (meta) {
+      document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
+    }
+  }, [pathname]);
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       <Toaster theme={theme} position="bottom-right" />
       <Nav />
-      <main className="relative z-10">
+      <main id="main" tabIndex={-1} className="relative z-10 outline-none">
         <Outlet />
       </main>
       <Footer />
@@ -105,7 +123,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <RootInner />
+        <MotionConfig reducedMotion="user">
+          <RootInner />
+        </MotionConfig>
       </ThemeProvider>
     </QueryClientProvider>
   );

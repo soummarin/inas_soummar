@@ -8,23 +8,6 @@ import { FeaturedCertificates } from "@/components/portfolio/FeaturedCertificate
 import { ContactCTA } from "@/components/portfolio/ContactCTA";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Inas Soummar | AI & Data Science Engineer" },
-      {
-        name: "description",
-        content:
-          "Inas Soummar — Final-Year AI & Data Science Engineering Student at ESI-SBA. Building Computer Vision systems, NLP pipelines, and ML applications. Seeking an AI / Data Science internship starting January 2027.",
-      },
-      { property: "og:title", content: "Inas Soummar | AI & Data Science Engineer" },
-      {
-        property: "og:description",
-        content:
-          "Final-Year AI & Data Science Engineering Student at ESI-SBA. Projects in Computer Vision, NLP Transformers, and Machine Learning.",
-      },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
   component: HomePage,
 });
 

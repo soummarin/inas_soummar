@@ -1,6 +1,7 @@
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { AVAILABILITY, EMAIL } from "@/data/site";
 
 // Subtle orange signal wave accent for the card caption
 function WaveAccent() {
@@ -49,12 +50,12 @@ export function Hero() {
           >
             <motion.div variants={item} className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span className="accent-mono text-xs">ESI-SBA · 2022–2027</span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-orange-400">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-primary">
                 <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                  <span className="absolute inset-0 rounded-full bg-orange-400 animate-ping opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_8px_2px] shadow-orange-400/60" />
+                  <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary " />
                 </span>
-                Open to AI / Data Science Internships — Jan 2027
+                {AVAILABILITY}
               </span>
             </motion.div>
 
@@ -69,9 +70,10 @@ export function Hero() {
               variants={item}
               className="text-[18px] md:text-[20px] text-muted-foreground leading-relaxed max-w-[58ch] font-sans"
             >
-              I&apos;m a final-year engineering student at ESI-SBA specializing in building
-              practical AI solutions. I bridge the gap between complex Machine Learning models and
-              real-world applications, focusing on Computer Vision and NLP.
+              I&apos;m a final-year AI &amp; Data Science engineering student at ESI-SBA. I build
+              machine learning applications from model to interface, including a chest X-ray
+              classifier, a trilingual hotel chatbot and an exam grader that works from a phone
+              photo.
             </motion.p>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-3">
@@ -86,14 +88,14 @@ export function Hero() {
               <a
                 href="/Inas_Soummar_CV.pdf"
                 download="Inas_Soummar_CV.pdf"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/10 dark:border-white/14 bg-card/60 dark:bg-card/80 text-foreground px-5 text-sm font-medium hover:border-primary/50 hover:bg-card transition-all focus-ring"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card/60 dark:bg-card/80 text-foreground px-5 text-sm font-medium hover:border-primary/50 hover:bg-card transition-all focus-ring"
               >
                 <Download className="h-4 w-4 text-primary" />
                 <span>Download CV</span>
               </a>
 
               <a
-                href="mailto:inassoummar05@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="group inline-flex h-11 items-center gap-1.5 px-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus-ring"
               >
                 <span>Get in touch</span>
@@ -112,8 +114,10 @@ export function Hero() {
             <div className="w-[240px] sm:w-[260px] md:w-[280px] rounded-2xl border border-border bg-card p-3 shadow-md hover:border-primary/40 transition-colors">
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-muted">
                 <img
-                  src="/photo.png"
-                  alt="Inas Soummar"
+                  src="/photo.webp"
+                  width={640}
+                  height={640}
+                  alt="Portrait of Inas Soummar"
                   className="w-full h-full object-cover object-[center_20%]"
                   loading="eager"
                   onError={(e) => {

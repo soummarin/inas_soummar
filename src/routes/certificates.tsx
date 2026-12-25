@@ -6,16 +6,6 @@ import { Section } from "@/components/portfolio/Section";
 import { CERTIFICATES } from "@/data/certificates";
 
 export const Route = createFileRoute("/certificates")({
-  head: () => ({
-    meta: [
-      { title: "Certificates | Inas Soummar" },
-      {
-        name: "description",
-        content:
-          "Verified credentials in Computer Vision, Machine Learning, Data Visualization, and Healthcare AI from Kaggle, IBM, and University of Helsinki.",
-      },
-    ],
-  }),
   component: CertificatesPage,
 });
 
@@ -36,7 +26,8 @@ function CertificatesPage() {
   return (
     <Section
       eyebrow="Certificates"
-      title="Verified credentials."
+      headingLevel="h1"
+      title="Certificates and courses."
       description="Certificates from Kaggle, IBM, and University of Helsinki covering Computer Vision, Machine Learning, Data Visualization, and Healthcare AI."
       className="pt-36"
     >
@@ -67,7 +58,7 @@ function CertificatesPage() {
                   </span>
                   {cert.isPriority && (
                     <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-medium bg-primary/10 text-primary border border-primary/20">
-                      Core AI / ML
+                      AI / ML
                     </span>
                   )}
                 </div>
@@ -95,7 +86,7 @@ function CertificatesPage() {
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-white/10 dark:border-white/14 bg-card/80 hover:bg-card px-6 py-3 text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary transition-all duration-200 focus-ring shadow-sm"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 hover:bg-card px-6 py-3 text-sm font-medium text-foreground hover:border-primary/50 hover:text-primary transition-all duration-200 focus-ring shadow-sm"
           >
             {showAll ? (
               <>

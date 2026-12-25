@@ -8,35 +8,29 @@ import { PROJECTS, type ProjectCategory } from "@/data/projects";
 
 const ALL_CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
+  "Machine Learning",
+  "NLP & RAG",
   "Computer Vision",
-  "NLP",
-  "ML",
-  "Generative AI",
+  "Data Engineering",
+  "Quantum",
 ];
 
 export const Route = createFileRoute("/projects/")({
-  head: () => ({
-    meta: [
-      { title: "Projects | Inas Soummar" },
-      {
-        name: "description",
-        content: "All AI, Machine Learning, Computer Vision and NLP projects by Inas Soummar.",
-      },
-    ],
-  }),
   component: ProjectsPage,
 });
 
 function ProjectsPage() {
   const [selected, setSelected] = useState<"All" | ProjectCategory>("All");
 
-  const filtered = selected === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === selected);
+  const filtered =
+    selected === "All" ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(selected));
 
   return (
     <Section
-      eyebrow="All Projects"
-      title="Open-source AI work."
-      description="Every project I've built — from Computer Vision pipelines to NLP systems and ML experiments. All open-source on GitHub."
+      eyebrow="Projects"
+      headingLevel="h1"
+      title="Selected projects."
+      description="AI, machine learning and data engineering work, with results, limitations and source code."
       className="pt-36"
     >
       {/* Filter chips — text pill style */}
@@ -44,7 +38,9 @@ function ProjectsPage() {
         {ALL_CATEGORIES.map((cat) => {
           const isSelected = selected === cat;
           const count =
-            cat === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
+            cat === "All"
+              ? PROJECTS.length
+              : PROJECTS.filter((p) => p.categories.includes(cat)).length;
           return (
             <button
               key={cat}
@@ -81,23 +77,19 @@ function ProjectsPage() {
               key={p.slug}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              className="group rounded-xl border border-white/10 dark:border-white/12 bg-card p-6 flex flex-col hover:border-primary/50 transition-all duration-300 shadow-sm"
+              className="group rounded-xl border border-border bg-card p-6 flex flex-col hover:border-primary/50 transition-all duration-300 shadow-sm"
             >
               {/* Category tag */}
               <div className="mb-4 flex items-center justify-between flex-wrap gap-2">
                 <span className="font-mono text-xs font-semibold text-primary uppercase tracking-wider">
                   {p.tag}
                 </span>
-                {p.featured && (
-                  <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full border border-primary/40 text-primary bg-primary/10">
-                    Featured
-                  </span>
-                )}
+                <span className="font-mono text-xs text-muted-foreground">{p.year}</span>
               </div>
 
-              <h3 className="font-display text-xl text-foreground font-semibold leading-snug group-hover:text-primary transition-colors duration-200">
+              <h2 className="font-display text-xl text-foreground font-semibold leading-snug group-hover:text-primary transition-colors duration-200">
                 {p.title}
-              </h3>
+              </h2>
               <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed flex-1 font-sans">
                 {p.description}
               </p>
@@ -107,7 +99,7 @@ function ProjectsPage() {
                 {p.stack.slice(0, 5).map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-xs font-medium px-2 py-0.5 rounded bg-white/[0.05] dark:bg-white/[0.06] border border-white/10 dark:border-white/12 text-foreground/90"
+                    className="font-mono text-xs font-medium px-2 py-0.5 rounded bg-secondary border border-border text-foreground/90"
                   >
                     {s}
                   </span>
@@ -122,7 +114,7 @@ function ProjectsPage() {
               {/* Actions */}
               <div className="mt-5 pt-4 border-t border-border flex items-center gap-5">
                 <a
-                  href={p.github}
+                  href={p.links[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${p.title} on GitHub`}

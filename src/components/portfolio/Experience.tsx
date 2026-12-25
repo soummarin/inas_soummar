@@ -2,13 +2,12 @@ import { Section } from "./Section";
 
 const experience = [
   {
-    role: "Intern — Information Systems & Data Management",
+    role: "Intern, Information Systems & Data Management",
     org: "CAAR (Compagnie Algérienne des Assurances et Réassurances)",
     period: "September 2025",
     bullets: [
-      "Worked with the ORASS insurance management system to organize, verify and track operational information related to insurance contracts and customer records.",
-      "Contributed to information management and document organization within the agency.",
-      "Gained insight into data quality, information systems and business processes in the insurance sector.",
+      "Used the ORASS insurance management system to organize, verify and track contract and customer records.",
+      "Gained exposure to enterprise information systems, data quality and insurance business processes.",
     ],
   },
   {

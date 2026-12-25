@@ -9,7 +9,7 @@ export function FeaturedCertificates() {
       id="certificates"
       eyebrow="Certificates"
       title="Continuous learning."
-      description="A selection of verified credentials from Kaggle, IBM, and University of Helsinki."
+      description="A selection of certificates from Kaggle, IBM, and University of Helsinki."
     >
       {/* Editorial numbered list */}
       <div className="divide-y divide-border mb-10">

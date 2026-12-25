@@ -1,6 +1,7 @@
 import { Section } from "./Section";
 import { Mail, Github, Linkedin, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { AVAILABILITY } from "@/data/site";
 
 export function ContactCTA() {
   return (
@@ -16,9 +17,7 @@ export function ContactCTA() {
           </a>
 
           <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-md">
-            Seeking an AI / Data Science internship starting{" "}
-            <span className="text-foreground font-medium">January 2027</span>. Open to
-            collaborations and project discussions.
+            {AVAILABILITY}.
           </p>
 
           {/* Social links */}

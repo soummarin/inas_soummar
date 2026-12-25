@@ -2,6 +2,7 @@ import { Section } from "./Section";
 import { Mail, Github, Linkedin, ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { AVAILABILITY } from "@/data/site";
 
 export function Contact() {
   const [sending, setSending] = useState(false);
@@ -44,7 +45,7 @@ export function Contact() {
 
       if (result?.message && result.message.toLowerCase().includes("activation")) {
         toast.error(
-          "Activation requise (une seule fois) : Regarde tes emails sur inassoummar05@gmail.com et clique sur 'Activate Form' pour débloquer l'envoi direct !",
+          "The form is not available right now. Please email inassoummar05@gmail.com instead.",
           { duration: 10000 },
         );
         return;
@@ -58,7 +59,7 @@ export function Contact() {
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      toast.error("Failed to send message. Please verify your connection and try again.");
+      toast.error("The message was not sent. Please try again or email me directly.");
     } finally {
       setSending(false);
     }
@@ -68,8 +69,9 @@ export function Contact() {
     <Section
       id="contact"
       eyebrow="Get In Touch"
-      title="Have a project in mind? Let's talk."
-      description="Seeking an AI / Data Science internship starting January 2027. Open to collaborations and project discussions."
+      headingLevel="h1"
+      title="Let's talk."
+      description="Use the form or write to me by email."
     >
       <div className="grid lg:grid-cols-5 gap-10">
         {/* Form */}
@@ -88,7 +90,7 @@ export function Contact() {
               name="message"
               required
               rows={5}
-              placeholder="Tell me about your project, idea, or just say hi."
+              placeholder="Your message"
               className="w-full bg-transparent border-b border-border focus:border-primary px-0 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none transition-colors duration-200 resize-none"
             />
           </div>
@@ -136,11 +138,7 @@ export function Contact() {
 
           <div className="pt-6 border-t border-border">
             <div className="accent-mono mb-2">Availability</div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Seeking an{" "}
-              <span className="text-foreground font-medium">AI / Data Science internship</span>{" "}
-              starting <span className="text-foreground font-medium">January 2027</span>.
-            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{AVAILABILITY}.</p>
           </div>
         </div>
       </div>

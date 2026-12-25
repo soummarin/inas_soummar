@@ -1,60 +1,46 @@
 import { Section } from "./Section";
 
+// Every skill listed here is used in a public repository.
 const skillGroups = [
   {
-    name: "AI & Machine Learning",
+    name: "Machine Learning & AI",
     skills: [
-      "Machine Learning",
-      "Deep Learning",
-      "NLP",
-      "Computer Vision",
-      "Generative AI (Conditional GANs)",
-      "Association Rule Mining",
       "PyTorch",
       "scikit-learn",
-      "XGBoost",
-      "LightGBM",
-      "Hugging Face",
-      "OpenCV",
-      "YOLOv8",
+      "XGBoost and LightGBM",
+      "Hugging Face Transformers",
+      "RAG (LangChain, ChromaDB)",
+      "Computer vision (OpenCV, YOLOv8)",
+      "Explainability (SHAP, Grad-CAM)",
+      "Reinforcement learning (Gymnasium)",
     ],
   },
   {
-    name: "Programming",
-    skills: ["Python", "SQL", "Java", "JavaScript", "TypeScript", "Dart"],
+    name: "Languages",
+    skills: ["Python", "SQL", "TypeScript", "JavaScript", "Dart"],
   },
   {
-    name: "Data & Big Data",
+    name: "Data Engineering",
     skills: [
-      "PySpark",
-      "Apache Spark (RDD, Spark SQL, MLlib)",
-      "Hadoop",
+      "Apache Spark (PySpark)",
+      "Apache Kafka",
       "Apache Airflow",
-      "ETL",
-      "Data Warehousing",
+      "dbt",
       "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Power BI",
-      "Plotly",
+      "SQLite",
     ],
   },
   {
-    name: "Dev & Tools",
+    name: "Applications & Tools",
     skills: [
       "FastAPI",
       "Flask",
       "Streamlit",
       "React",
-      "Next.js",
       "Flutter",
-      "Django",
-      "Node.js",
-      "Spring Boot",
       "Docker",
       "Git",
-      "AWS (EC2, S3)",
-      "Postman",
+      "GitHub Actions",
     ],
   },
 ];
@@ -64,8 +50,8 @@ export function Skills() {
     <Section
       id="skills"
       eyebrow="Technical Skills"
-      title="A focused AI-first stack."
-      description="The technologies I use to design, build and ship intelligent systems."
+      title="Tools I use."
+      description="Each one is used in at least one of my public repositories."
     >
       {/* 4-column typographic layout */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
@@ -87,23 +73,6 @@ export function Skills() {
             </ul>
           </div>
         ))}
-      </div>
-
-      {/* Marquee strip */}
-      <div className="mt-16 relative overflow-hidden border-y border-border py-5">
-        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-        <div className="flex animate-marquee whitespace-nowrap gap-10 font-mono text-xs text-muted-foreground/50">
-          {[...Array(2)].map((_, ri) => (
-            <div key={ri} className="flex gap-10 shrink-0">
-              {skillGroups
-                .flatMap((g) => g.skills.slice(0, 3))
-                .map((t, ti) => (
-                  <span key={`${ri}-${ti}`}>{t}</span>
-                ))}
-            </div>
-          ))}
-        </div>
       </div>
     </Section>
   );

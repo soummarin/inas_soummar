@@ -127,15 +127,15 @@ export function Nav() {
               <Linkedin className="h-4 w-4" />
             </a>
 
-            {/* View Resume — text button with arrow */}
+            {/* View CV — text button with arrow */}
             <a
               href="/Inas_Soummar_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Resume (opens in new tab)"
+              aria-label="View CV (opens in new tab)"
               className="hidden sm:inline-flex items-center gap-1 ml-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors duration-200 focus-ring"
             >
-              View Resume <ExternalLink className="h-3 w-3" />
+              View CV <ExternalLink className="h-3 w-3" />
             </a>
 
             {/* Mobile hamburger */}
@@ -195,7 +195,7 @@ export function Nav() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-primary focus-ring"
             >
-              View Resume <ExternalLink className="h-3.5 w-3.5" />
+              View CV <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <div className="flex items-center gap-4">
               <a

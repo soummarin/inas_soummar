@@ -7,6 +7,7 @@ export function Section({
   description,
   children,
   className = "",
+  headingLevel: Heading = "h2",
 }: {
   id?: string;
   eyebrow?: string;
@@ -14,6 +15,7 @@ export function Section({
   description?: ReactNode;
   children: ReactNode;
   className?: string;
+  headingLevel?: "h1" | "h2";
 }) {
   return (
     <section id={id} className={`relative py-16 md:py-20 ${className}`}>
@@ -31,9 +33,9 @@ export function Section({
               </div>
             )}
             {title && (
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground leading-tight">
+              <Heading className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground leading-tight">
                 {title}
-              </h2>
+              </Heading>
             )}
             {description && (
               <p className="mt-3.5 text-muted-foreground text-base leading-relaxed max-w-xl">

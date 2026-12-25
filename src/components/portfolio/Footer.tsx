@@ -9,7 +9,9 @@ export function Footer() {
         {/* Left: Name + tagline */}
         <div>
           <span className="font-display text-sm text-foreground">Inas Soummar</span>
-          <p className="mt-1 font-mono text-xs text-muted-foreground">AI & Data Science Engineer</p>
+          <p className="mt-1 font-mono text-xs text-muted-foreground">
+            AI & Data Science Engineering Student
+          </p>
         </div>
 
         {/* Center: copyright */}

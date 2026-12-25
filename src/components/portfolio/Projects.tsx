@@ -4,26 +4,17 @@ import { Github, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { FEATURED_PROJECTS } from "@/data/projects";
 
-// Clean, verified metrics directly from project results data
-const PROJECT_METRICS: Record<string, { value: string; label: string }> = {
-  quizor: { value: "99.5%", label: "Sheet segmentation mAP@50" },
-  deepguard: { value: "98.7%", label: "LightGBM F1-score (5-class)" },
-  "text-summarization": { value: "0.213", label: "ROUGE-2 (+89% vs baseline)" },
-  "ai-colorization": { value: "16.7M", label: "Parameters (best model)" },
-};
-
 export function Projects() {
   return (
     <Section
       id="projects"
       eyebrow="Selected Projects"
-      title="Featured work, real results."
-      description="A selection of my strongest AI, Computer Vision, and NLP projects. All open-source on GitHub."
+      title="Selected projects."
+      description="Each project page covers the problem, the results and the limitations, with a link to the code."
     >
       {/* 2×2 editorial grid */}
       <div className="grid md:grid-cols-2 gap-6 mb-12">
         {FEATURED_PROJECTS.map((p, i) => {
-          const metric = PROJECT_METRICS[p.slug];
           const num = String(i + 1).padStart(2, "0");
 
           return (
@@ -31,11 +22,11 @@ export function Projects() {
               key={p.slug}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
-              className="group relative rounded-xl border border-white/10 dark:border-white/12 bg-card p-7 md:p-8 flex flex-col hover:border-primary/50 transition-all duration-300 shadow-sm"
+              className="group relative rounded-xl border border-border bg-card p-7 md:p-8 flex flex-col hover:border-primary/50 transition-all duration-300 shadow-sm"
             >
               {/* Subtle number watermark */}
               <div
-                className="absolute top-4 right-5 font-display text-[6.5rem] leading-none text-white/[0.04] dark:text-white/[0.05] group-hover:text-primary/[0.08] transition-colors duration-300 select-none pointer-events-none"
+                className="absolute top-4 right-5 font-display text-[6.5rem] leading-none text-foreground/[0.05] group-hover:text-primary/[0.08] transition-colors duration-300 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 {num}
@@ -57,14 +48,12 @@ export function Projects() {
               </h3>
 
               {/* Key metric — prominent display */}
-              {metric && (
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="metric-display">{metric.value}</span>
-                  <span className="font-mono text-xs font-medium text-muted-foreground pb-0.5 max-w-[220px] leading-snug">
-                    {metric.label}
-                  </span>
-                </div>
-              )}
+              <div className="mt-4 flex items-baseline gap-3">
+                <span className="metric-display">{p.metric.value}</span>
+                <span className="font-mono text-xs font-medium text-muted-foreground pb-0.5 max-w-[220px] leading-snug">
+                  {p.metric.label}
+                </span>
+              </div>
 
               {/* Description — high contrast and readability */}
               <p className="mt-4 text-[15px] text-muted-foreground leading-relaxed flex-1 font-sans font-normal">
@@ -76,7 +65,7 @@ export function Projects() {
                 {p.stack.slice(0, 6).map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-white/[0.05] dark:bg-white/[0.06] border border-white/10 dark:border-white/12 text-foreground/90"
+                    className="font-mono text-xs font-medium px-2.5 py-1 rounded-md bg-secondary border border-border text-foreground/90"
                   >
                     {s}
                   </span>
@@ -91,7 +80,7 @@ export function Projects() {
               {/* Actions */}
               <div className="mt-6 pt-5 border-t border-border flex items-center justify-between">
                 <a
-                  href={p.github}
+                  href={p.links[0].url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${p.title} source code on GitHub`}
