@@ -92,11 +92,11 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.14 0.012 60);
 
-  --primary: oklch(0.52 0.15 48);
+  --primary: #b04400;
   --primary-foreground: oklch(0.98 0.005 70);
   --secondary: oklch(0.93 0.006 70);
   --secondary-foreground: oklch(0.14 0.012 60);
-  --accent: oklch(0.52 0.15 48);
+  --accent: #b04400;
   --accent-foreground: oklch(0.98 0.005 70);
 
   --muted: oklch(0.92 0.006 70);
@@ -107,7 +107,7 @@
 
   --border: oklch(0 0 0 / 12%);
   --input: oklch(0 0 0 / 10%);
-  --ring: oklch(0.52 0.15 48 / 60%);
+  --ring: #b0440099;
 
   --rule: oklch(0 0 0 / 12%);
 }
