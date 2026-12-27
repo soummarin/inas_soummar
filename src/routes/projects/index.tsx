@@ -12,6 +12,7 @@ const ALL_CATEGORIES: ("All" | ProjectCategory)[] = [
   "NLP & RAG",
   "Computer Vision",
   "Data Engineering",
+  "Data Analysis",
   "Quantum",
 ];
 

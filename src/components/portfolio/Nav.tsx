@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Github, Linkedin, Menu, X, ExternalLink, Sun, Moon } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { DEV_PORTFOLIO_URL } from "@/data/site";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_LINKS = [
@@ -94,6 +95,14 @@ export function Nav() {
                 />
               </Link>
             ))}
+            <a
+              href={DEV_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm py-1 text-muted-foreground hover:text-foreground transition-colors duration-200 focus-ring"
+            >
+              Dev portfolio <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
           </nav>
 
           {/* Right actions */}
@@ -189,6 +198,14 @@ export function Nav() {
           </nav>
 
           <div className="mt-auto pt-8 border-t border-border flex flex-col gap-4">
+            <a
+              href={DEV_PORTFOLIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary focus-ring"
+            >
+              Dev portfolio <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
             <a
               href="/Inas_Soummar_CV.pdf"
               target="_blank"

@@ -2,7 +2,12 @@
 // site, CV and GitHub profile. The first four appear on the home page.
 
 export type ProjectCategory =
-  "NLP & RAG" | "Computer Vision" | "Machine Learning" | "Data Engineering" | "Quantum";
+  | "NLP & RAG"
+  | "Computer Vision"
+  | "Machine Learning"
+  | "Data Engineering"
+  | "Data Analysis"
+  | "Quantum";
 
 export type ProjectLink = { label: string; url: string };
 
@@ -30,6 +35,8 @@ export type Project = {
   results: string[];
   limitations: string[];
   stack: string[];
+  /** Caption of the recording in public/demos/<slug>.mp4, with a <slug>.webp poster. */
+  demo?: string;
   images: ProjectImage[];
   links: ProjectLink[];
   demoUrl?: string;
@@ -79,6 +86,7 @@ export const PROJECTS: Project[] = [
       "Docker",
       "GitHub Actions",
     ],
+    demo: "Recorded locally with invented patients and without an external LLM.",
     images: [
       {
         src: "/projects/sinadiag-consultation.webp",
@@ -145,6 +153,7 @@ export const PROJECTS: Project[] = [
       "SQLite",
       "Pytest",
     ],
+    demo: "Answers about a fictional hotel, from its own document, with a small local model. Waiting time is cut.",
     images: [],
     links: [
       { label: "Code", url: `${GITHUB}/hotel-chatbot` },
@@ -186,6 +195,7 @@ export const PROJECTS: Project[] = [
       "The test set is small and comes from the project's own answer sheets",
     ],
     stack: ["PyTorch", "YOLOv8", "OpenCV", "FastAPI", "PostgreSQL", "React", "Flutter", "Docker"],
+    demo: "Three sheets graded in one real API call. The sheets were filled by a script with invented students, and the page around the API was made for the recording.",
     images: [
       {
         src: "/projects/quizor-questions.webp",
@@ -239,6 +249,7 @@ export const PROJECTS: Project[] = [
       "Dueling networks have about twice the head parameters, which affects the comparison",
     ],
     stack: ["Python", "PyTorch", "Gymnasium", "NumPy", "Pytest", "GitHub Actions"],
+    demo: "Pong: a random agent on the left, the trained Dueling DQN on the right. The middle of the game is sped up.",
     images: [
       {
         src: "/projects/drl-treasuregrid-v1.webp",
@@ -260,6 +271,58 @@ export const PROJECTS: Project[] = [
       {
         label: "Report (PDF)",
         url: `${GITHUB}/deep-rl-dqn-experiments/blob/main/reports/research_report.pdf`,
+      },
+    ],
+  },
+  {
+    slug: "evolutionary-prompt-optimization",
+    title: "Evolutionary Prompt Optimization",
+    tag: "LLM · Research study",
+    categories: ["NLP & RAG", "Machine Learning"],
+    year: "2026",
+    description:
+      "Team study of whether a genetic algorithm can write better prompts than people do, tested on sentiment analysis with a fixed 1.5B-parameter language model.",
+    role: "Team project. I ran the comparison experiments: the manual prompts, the random baseline, and the final comparison with the genetic algorithm over three seeds.",
+    metric: {
+      value: "+0.69",
+      label: "macro F1 points over the best manual prompt, best of 3 seeds",
+    },
+    problem:
+      "Prompts are usually written by trial and error. An automatic search is only useful if it beats both hand-written prompts and simple random search with a similar budget.",
+    approach:
+      "Prompts evolve through selection, crossover and mutation while the model weights stay frozen. The best prompt of each method is then compared on the same 13,468 validation sentences, with a paired McNemar test.",
+    architecture: [
+      "SST-2 sentences, separate splits",
+      "Qwen2.5-1.5B-Instruct, frozen",
+      "8 manual and 50 random prompts",
+      "Genetic algorithm, 3 seeds",
+      "Macro F1 and McNemar tests",
+    ],
+    results: [
+      "Best evolved prompt: 0.9331 macro F1, against 0.9262 for the best manual prompt (p = 8.0 × 10⁻⁶)",
+      "50 random prompts already reach 0.9314, and the difference with the best evolved prompt is not significant (p = 0.27)",
+    ],
+    limitations: [
+      "Only one of the three seeds clearly beats the manual prompt",
+      "One model and one dataset",
+      "Scores come from the validation split; the final test set was not used",
+    ],
+    stack: ["Python", "PyTorch", "Hugging Face", "Qwen2.5", "Genetic Algorithm", "Pytest"],
+    demo: "Animation of the saved runs: best score of each generation, then the final check on new sentences.",
+    images: [
+      {
+        src: "/projects/evolutionary-comparison.webp",
+        alt: "Bar charts comparing the best manual, random and evolved prompts",
+        caption: "Best prompt of each method, on the optimization and validation sets.",
+        width: 1440,
+        height: 506,
+      },
+    ],
+    links: [
+      { label: "Code", url: `${GITHUB}/evolutionary-prompt-optimization` },
+      {
+        label: "Report",
+        url: `${GITHUB}/evolutionary-prompt-optimization/blob/main/docs/member5_results_report.md`,
       },
     ],
   },
@@ -304,6 +367,7 @@ export const PROJECTS: Project[] = [
       "Docker",
       "GitHub Actions",
     ],
+    demo: "Dashboard with generated events. For the recording they were written directly to PostgreSQL, without Kafka or Spark.",
     images: [],
     links: [
       { label: "Code", url: `${GITHUB}/streampulse` },
@@ -341,6 +405,7 @@ export const PROJECTS: Project[] = [
       "quantum-shield stops before error correction and never produces a usable secret key",
     ],
     stack: ["Python", "NumPy", "Qiskit", "scikit-learn", "SciPy"],
+    demo: "Three real BB84 simulations: no eavesdropper, a partial attack and a full attack.",
     images: [
       {
         src: "/projects/quantum-qber.webp",
@@ -395,6 +460,7 @@ export const PROJECTS: Project[] = [
       "The dataset dates from 2016, so recent attacks may look different",
     ],
     stack: ["Python", "LightGBM", "XGBoost", "scikit-learn", "Flask", "Plotly", "Docker"],
+    demo: "Two example URLs checked locally with the LightGBM model.",
     images: [
       {
         src: "/projects/deepguard-features.webp",
@@ -436,6 +502,7 @@ export const PROJECTS: Project[] = [
       "Chunk summaries are joined without a final rewriting step",
     ],
     stack: ["Python", "PyTorch", "Hugging Face", "BART", "Streamlit"],
+    demo: "Recorded locally. Waiting time is cut.",
     images: [],
     links: [
       { label: "Code", url: `${GITHUB}/NLP_project` },
@@ -472,6 +539,7 @@ export const PROJECTS: Project[] = [
       "The Docker stack has not been run end to end yet",
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "scikit-learn", "XGBoost", "SHAP", "Kafka", "React"],
+    demo: "Real public datasets and trained models, with shifted dates and one fault added on purpose.",
     images: [
       {
         src: "/projects/modelpulse-overview.webp",
@@ -489,47 +557,6 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [{ label: "Code", url: `${GITHUB}/ml-model-monitoring` }],
-  },
-  {
-    slug: "quantum-combinatorial-optimization",
-    title: "Quantum Combinatorial Optimization",
-    tag: "QAOA · Benchmark",
-    categories: ["Quantum"],
-    year: "2026",
-    description:
-      "Reproducible benchmark of QAOA against classical solvers on Max-Cut, graph coloring, TSP and job shop.",
-    metric: { value: "0.935", label: "of the optimum, QAOA depth 5, 12-vertex Max-Cut" },
-    problem:
-      "Quantum optimization results are often shown without strong classical baselines or fair sampling controls.",
-    approach:
-      "Every instance has a proven optimum. QAOA is compared with exact and heuristic solvers, and with uniform sampling at equal total shots. Noise, circuit depth, starting angles and warm starts are studied separately.",
-    architecture: [
-      "QUBO and Ising encodings",
-      "QAOA simulated with Qiskit",
-      "CP-SAT, annealing and Goemans-Williamson",
-      "Recorded runs and generated report",
-      "FastAPI and React dashboard",
-    ],
-    results: [
-      "One QAOA sample averages 0.935 of the optimum, against 0.971 for greedy and 1.000 for simulated annealing",
-      "With 1% two-qubit error on 8 qubits, quality peaks at depth 3",
-      "The adaptive strategy is reported as a negative result",
-    ],
-    limitations: [
-      "All quantum results are classical simulations, with no quantum hardware",
-      "Instances are small and classically easy",
-    ],
-    stack: ["Python", "Qiskit", "OR-Tools", "SciPy", "FastAPI", "React"],
-    images: [
-      {
-        src: "/projects/qopti-overview.webp",
-        alt: "Average quality of one draw for classical methods and QAOA on 12-vertex Max-Cut graphs",
-        caption: "Quality of one draw over 48 Max-Cut graphs.",
-        width: 1440,
-        height: 900,
-      },
-    ],
-    links: [{ label: "Code", url: `${GITHUB}/quantum-combinatorial-optimization` }],
   },
   {
     slug: "satellite-image-analysis",
@@ -562,6 +589,7 @@ export const PROJECTS: Project[] = [
       "Cloud robustness was tested with simulated clouds only",
     ],
     stack: ["Python", "PyTorch", "Sentinel-2", "FastAPI", "React", "TypeScript"],
+    demo: "Two real EuroSAT test images classified by the small CNN. Waiting time is cut.",
     images: [
       {
         src: "/projects/satellite-classification.webp",
@@ -579,6 +607,39 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [{ label: "Code", url: `${GITHUB}/satellite-image-analysis` }],
+  },
+  {
+    slug: "lumina-rag-assistant",
+    title: "Lumina",
+    tag: "RAG · Local",
+    categories: ["NLP & RAG"],
+    year: "2026",
+    description:
+      "Document assistant that answers questions about your own files and shows the passages it used. Everything runs on your machine.",
+    metric: { value: "0", label: "calls to an external chat API" },
+    problem:
+      "Private documents should not have to leave the computer to be searched with AI, and an answer is hard to trust without its source.",
+    approach:
+      "PDF, Markdown and text files are split into overlapping chunks and embedded. The three closest passages are given to a small local model, and the interface shows them next to the answer.",
+    architecture: [
+      "Next.js chat interface",
+      "FastAPI and file upload",
+      "MiniLM embeddings",
+      "FAISS search, top 3 passages",
+      "Flan-T5 Small, on the machine",
+    ],
+    results: [
+      "New files are indexed as soon as they are uploaded",
+      "Each answer comes with its file names and retrieved passages",
+    ],
+    limitations: [
+      "Flan-T5 Small is a very small model: an answer can be wrong even when the right passage is found",
+      "Retrieval quality has not been measured",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "LangChain", "FAISS", "Hugging Face"],
+    demo: "Recorded locally with the sample documents. Waiting time is cut.",
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/lumina-rag-assistant` }],
   },
   {
     slug: "nutrimind-ai",
@@ -610,6 +671,7 @@ export const PROJECTS: Project[] = [
       "Not medical advice",
     ],
     stack: ["React", "TypeScript", "Gemini", "RAG", "pgvector", "Supabase", "Expo"],
+    demo: "Recorded locally with sample data. No AI answer is shown, because photos and the coach need a Gemini key.",
     images: [
       {
         src: "/projects/nutrimind-dashboard.webp",
@@ -620,6 +682,114 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [{ label: "Code", url: `${GITHUB}/nutrition-ai-app` }],
+  },
+  {
+    slug: "quantum-combinatorial-optimization",
+    title: "Quantum Combinatorial Optimization",
+    tag: "QAOA · Benchmark",
+    categories: ["Quantum"],
+    year: "2026",
+    description:
+      "Reproducible benchmark of QAOA against classical solvers on Max-Cut, graph coloring, TSP and job shop.",
+    metric: { value: "0.935", label: "of the optimum, QAOA depth 5, 12-vertex Max-Cut" },
+    problem:
+      "Quantum optimization results are often shown without strong classical baselines or fair sampling controls.",
+    approach:
+      "Every instance has a proven optimum. QAOA is compared with exact and heuristic solvers, and with uniform sampling at equal total shots. Noise, circuit depth, starting angles and warm starts are studied separately.",
+    architecture: [
+      "QUBO and Ising encodings",
+      "QAOA simulated with Qiskit",
+      "CP-SAT, annealing and Goemans-Williamson",
+      "Recorded runs and generated report",
+      "FastAPI and React dashboard",
+    ],
+    results: [
+      "One QAOA sample averages 0.935 of the optimum, against 0.971 for greedy and 1.000 for simulated annealing",
+      "With 1% two-qubit error on 8 qubits, quality peaks at depth 3",
+      "The adaptive strategy is reported as a negative result",
+    ],
+    limitations: [
+      "All quantum results are classical simulations, with no quantum hardware",
+      "Instances are small and classically easy",
+    ],
+    stack: ["Python", "Qiskit", "OR-Tools", "SciPy", "FastAPI", "React"],
+    demo: "The dashboard generates a graph and runs QAOA on a simulator. Waiting time is cut.",
+    images: [
+      {
+        src: "/projects/qopti-overview.webp",
+        alt: "Average quality of one draw for classical methods and QAOA on 12-vertex Max-Cut graphs",
+        caption: "Quality of one draw over 48 Max-Cut graphs.",
+        width: 1440,
+        height: 900,
+      },
+    ],
+    links: [{ label: "Code", url: `${GITHUB}/quantum-combinatorial-optimization` }],
+  },
+  {
+    slug: "careerforge-ai",
+    title: "CareerForge AI",
+    tag: "LLM app · Full stack",
+    categories: ["NLP & RAG"],
+    year: "2026",
+    description:
+      "Career workspace that writes a resume from your notes, compares it with a job description and helps you practise interviews.",
+    metric: { value: "120", label: "unit and database tests" },
+    problem:
+      "AI writing tools can invent employers, skills or numbers, which is unacceptable in a resume.",
+    approach:
+      "Every AI answer is checked against a schema and compared with the user's own text. Invented facts of the kinds it can detect are removed and the user is told. Keyword and structure scores are computed in code, not by the AI.",
+    architecture: [
+      "React and TanStack Start",
+      "Text extraction in the browser",
+      "LLM with schema validation",
+      "Comparison with the user's text",
+      "Supabase with row level security",
+    ],
+    results: [
+      "Covers resumes, cover letters, job matching, interviews and application tracking",
+      "AI requests are limited per user in the database",
+    ],
+    limitations: [
+      "The check cannot judge every sentence, so users are asked to review the text",
+      "The quality of the generated text has not been measured",
+    ],
+    stack: ["React", "TypeScript", "TanStack Start", "LLM", "Supabase", "Playwright"],
+    demo: "Recorded locally with sample data. The AI text in the ATS result is a test stand-in; keyword and structure checks are real.",
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/ai-resume-builder` }],
+  },
+  {
+    slug: "drowsiness-detection",
+    title: "DrowsyGuard",
+    tag: "Computer Vision · Real time",
+    categories: ["Computer Vision"],
+    year: "2026",
+    description:
+      "Driver drowsiness detection from a webcam: it follows the eyes with facial landmarks and raises an alert when they stay closed.",
+    metric: { value: "68", label: "facial landmarks followed on each frame" },
+    problem:
+      "A blink lasts a fraction of a second, while closed eyes for several seconds are dangerous. The system has to tell one from the other in real time.",
+    approach:
+      "The eye aspect ratio is computed from the landmarks around each eye and smoothed over five frames. An alert starts only when it stays under a threshold for three seconds. Two small CNNs for eyes and yawns are optional and off by default.",
+    architecture: [
+      "Webcam frames with OpenCV",
+      "Dlib face and 68 landmarks",
+      "Eye aspect ratio, smoothed",
+      "Threshold and duration rule",
+      "Streamlit dashboard with alerts",
+    ],
+    results: [
+      "Live chart, alert history and sound alert on macOS",
+      "Threshold and alert delay can be changed while it runs",
+    ],
+    limitations: [
+      "The optional CNNs are not reliable yet: on the validation images, the eye model answers “open” every time and the yawn model reaches 57% accuracy",
+      "The landmark method has not been evaluated on recorded drivers",
+      "Needs a frontal face and good light",
+    ],
+    stack: ["Python", "OpenCV", "Dlib", "TensorFlow", "Streamlit"],
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/Drowsiness_Detection` }],
   },
   {
     slug: "f1-podium-prediction",
@@ -650,6 +820,7 @@ export const PROJECTS: Project[] = [
       "Only 47 test races",
     ],
     stack: ["Python", "scikit-learn", "React", "TypeScript"],
+    demo: "The sports web app that publishes the predictions, with live open data.",
     images: [
       {
         src: "/projects/f1-podium-model.webp",
@@ -660,6 +831,104 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [{ label: "Code", url: `${GITHUB}/ai-sports-hub` }],
+  },
+  {
+    slug: "image-colorization",
+    title: "Image Colorization",
+    tag: "Generative AI · GAN",
+    categories: ["Computer Vision"],
+    year: "2026",
+    description:
+      "Team project: an API that adds colour to black and white photos with a conditional GAN.",
+    role: "Team project. The API repository was published by a teammate.",
+    metric: { value: "256 px", label: "square images coloured by the generator" },
+    problem:
+      "A grey pixel can match many colours, so the model has to use the content of the whole image to choose a plausible one.",
+    approach:
+      "A U-Net generator receives the grey image and produces the colours. Skip connections keep the outlines sharp. The trained model is hosted on Hugging Face and served by a FastAPI backend.",
+    architecture: [
+      "Photo upload",
+      "Grey image, 256 × 256",
+      "U-Net generator in PyTorch",
+      "FastAPI and SQLite history",
+      "Docker image",
+    ],
+    results: ["Working API that returns the coloured image and keeps a history"],
+    limitations: [
+      "No quality score is published in the repository",
+      "The output is limited to 256 × 256 pixels",
+      "Colours are plausible guesses, not the original ones",
+    ],
+    stack: ["Python", "PyTorch", "Conditional GAN", "FastAPI", "Hugging Face", "Docker"],
+    demo: "Five photos turned to grey, coloured by the trained model and compared with the originals. Some colours are wrong.",
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/AI_colorization` }],
+  },
+  {
+    slug: "meteorite-mlops",
+    title: "Meteorite Explorer",
+    tag: "MLOps · Association rules",
+    categories: ["Machine Learning", "Data Analysis"],
+    year: "2025–2026",
+    description:
+      "Team project that explores 31,905 meteorite records: association rules between type, mass, place and period, a web interface and tracked experiments.",
+    role: "Team project. I worked on the Streamlit interface, the rules API and the MLOps scripts.",
+    metric: { value: "415", label: "association rules, 0.81 average confidence" },
+    problem:
+      "Meteorite types depend on mass, place and period in ways a table does not show. Rules make these links readable.",
+    approach:
+      "Apriori extracts rules that an API serves to the interface. A Random Forest is also trained to predict the meteorite type, with data, models and settings versioned in Weights & Biases.",
+    architecture: [
+      "Cleaned meteorite records",
+      "Apriori association rules",
+      "Rules API",
+      "Streamlit interface with maps",
+      "Weights & Biases tracking",
+    ],
+    results: [
+      "Apriori and FP-Growth find the same 415 rules; Apriori took 0.5 s and FP-Growth 53 s",
+      "The rules cover all 12 meteorite types",
+    ],
+    limitations: [
+      "Predicting the exact type is hard with these fields: the Random Forest reaches about 22% accuracy on 12 classes",
+      "The monitoring script uses generated data to illustrate drift, so its scores do not describe real meteorites",
+    ],
+    stack: ["Python", "scikit-learn", "mlxtend", "Streamlit", "Weights & Biases"],
+    demo: "Recorded locally. The percentage is the confidence of an association rule, not the accuracy of a model.",
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/MINI_PROJET_ML` }],
+  },
+  {
+    slug: "olympic-dashboard",
+    title: "Olympic Dashboard",
+    tag: "Data visualization",
+    categories: ["Data Analysis"],
+    year: "2025",
+    description:
+      "Interactive dashboard on the Paris 2024 Olympic Games, built by a team of two: medals by country, athletes, events and venues, with live filters.",
+    role: "Built by two people who contributed equally to the analysis, the charts, the design and the code.",
+    metric: { value: "11,113", label: "athletes in the data" },
+    problem:
+      "Olympic results are spread over many files. The dashboard brings them together so that a question about a country, a sport or an athlete takes a few clicks.",
+    approach:
+      "The data files are cleaned and joined with pandas, then shown with Plotly. The filters for country, sport, continent and medal update the charts.",
+    architecture: [
+      "Paris 2024 data from Kaggle",
+      "Cleaning with pandas",
+      "Plotly charts and maps",
+      "Streamlit pages",
+      "Streamlit Cloud",
+    ],
+    results: [
+      "Four analysis pages with maps, treemaps, sunbursts and an event timeline",
+      "Searchable athlete profiles, light and dark themes",
+    ],
+    limitations: ["Descriptive analysis only, no prediction", "Fixed data set, not live results"],
+    stack: ["Python", "Streamlit", "Plotly", "pandas"],
+    demo: "The pages of the dashboard.",
+    images: [],
+    links: [{ label: "Code", url: `${GITHUB}/olympic-dashboard` }],
+    demoUrl: "https://olympic-dashboard-c2xzgvnzgtn8s2lcjofpj5.streamlit.app/",
   },
 ];
 

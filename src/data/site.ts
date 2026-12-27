@@ -2,6 +2,7 @@
 import { PROJECTS } from "./projects";
 
 export const SITE_URL = "https://inas-soummar.vercel.app";
+export const DEV_PORTFOLIO_URL = "https://code-forge-trjc-mu.vercel.app";
 export const EMAIL = "inassoummar05@gmail.com";
 export const AVAILABILITY = "Open to AI / Machine Learning / Data Science internships";
 

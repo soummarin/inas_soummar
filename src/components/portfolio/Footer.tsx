@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ExternalLink, Github, Linkedin, Mail } from "lucide-react";
+import { DEV_PORTFOLIO_URL } from "@/data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -12,6 +13,14 @@ export function Footer() {
           <p className="mt-1 font-mono text-xs text-muted-foreground">
             AI & Data Science Engineering Student
           </p>
+          <a
+            href={DEV_PORTFOLIO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex items-center gap-1.5 text-sm text-primary hover:text-primary/80 transition-colors duration-200 focus-ring"
+          >
+            Web development portfolio <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
         </div>
 
         {/* Center: copyright */}

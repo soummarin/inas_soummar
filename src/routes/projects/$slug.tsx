@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { DemoVideo } from "@/components/portfolio/DemoVideo";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 
@@ -68,6 +69,15 @@ function ProjectDetailPage() {
             ))}
           </div>
         </header>
+
+        {project.demo && (
+          <DemoVideo
+            key={project.slug}
+            slug={project.slug}
+            title={project.title}
+            caption={project.demo}
+          />
+        )}
 
         <div className="my-14 h-px bg-border" />
 
