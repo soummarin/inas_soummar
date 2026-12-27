@@ -70,10 +70,9 @@ export function Hero() {
               variants={item}
               className="text-[18px] md:text-[20px] text-muted-foreground leading-relaxed max-w-[58ch] font-sans"
             >
-              I&apos;m a final-year AI &amp; Data Science engineering student at ESI-SBA. I build
-              machine learning applications from model to interface, including a chest X&#8209;ray
-              classifier, a trilingual hotel chatbot and an exam grader that works from a phone
-              photo.
+              I&apos;m a final-year AI &amp; Data Science engineering student at ESI-SBA. I enjoy
+              turning data into simple, useful applications, from the first idea to a working
+              product.
             </motion.p>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-3">

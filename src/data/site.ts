@@ -13,7 +13,7 @@ export const PAGES: PageMeta[] = [
     path: "/",
     title: "Inas Soummar | AI & Data Science Engineering Student",
     description:
-      "Final-year AI & Data Science engineering student at ESI-SBA. Projects in healthcare ML, multilingual RAG, computer vision, reinforcement learning and data pipelines. Open to internships.",
+      "AI & Data Science engineering student at ESI-SBA. I turn data into simple, useful applications, from the first idea to a working product. Open to internships.",
   },
   {
     path: "/projects",
