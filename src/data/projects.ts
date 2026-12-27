@@ -871,13 +871,13 @@ export const PROJECTS: Project[] = [
     categories: ["Machine Learning", "Data Analysis"],
     year: "2025–2026",
     description:
-      "Team project that explores 31,905 meteorite records: association rules between type, mass, place and period, a web interface and tracked experiments.",
+      "Team project that explores 31,926 meteorite records: association rules, a web interface with maps and a tracked training pipeline.",
     role: "Team project. I worked on the Streamlit interface, the rules API and the MLOps scripts.",
-    metric: { value: "415", label: "association rules, 0.81 average confidence" },
+    metric: { value: "31,926", label: "meteorite records explored" },
     problem:
       "Meteorite types depend on mass, place and period in ways a table does not show. Rules make these links readable.",
     approach:
-      "Apriori extracts rules that an API serves to the interface. A Random Forest is also trained to predict the meteorite type, with data, models and settings versioned in Weights & Biases.",
+      "The API finds the most common type for a chosen year, place and mass, and shows its real share. Apriori rules support the result when one applies. A Random Forest is also trained and tracked with Weights & Biases.",
     architecture: [
       "Cleaned meteorite records",
       "Apriori association rules",
@@ -886,15 +886,15 @@ export const PROJECTS: Project[] = [
       "Weights & Biases tracking",
     ],
     results: [
-      "Apriori and FP-Growth find the same 415 rules; Apriori took 0.5 s and FP-Growth 53 s",
-      "The rules cover all 12 meteorite types",
+      "The share shown is measured on the original records, and tests check it",
+      "The map shows example meteorites at their recorded coordinates",
     ],
     limitations: [
-      "Predicting the exact type is hard with these fields: the Random Forest reaches about 22% accuracy on 12 classes",
-      "The monitoring script uses generated data to illustrate drift, so its scores do not describe real meteorites",
+      "Predicting the exact type is hard with these fields: the Random Forest reaches 26.3% accuracy on 12 classes, against 23.8% for always answering the most common one",
+      "Only 43 of the 676 rules predict a type, and they cover 5 of the 12 types",
     ],
     stack: ["Python", "scikit-learn", "mlxtend", "Streamlit", "Weights & Biases"],
-    demo: "Recorded locally. The percentage is the confidence of an association rule, not the accuracy of a model.",
+    demo: "Recorded locally. The percentage is the share of this type among matching meteorites. Waiting time is cut.",
     images: [],
     links: [{ label: "Code", url: `${GITHUB}/MINI_PROJET_ML` }],
   },
