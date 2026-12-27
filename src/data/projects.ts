@@ -375,59 +375,45 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "quantum",
-    title: "Quantum Simulation",
-    tag: "QKD · QAOA",
+    slug: "quantum-shield",
+    title: "Quantum Shield",
+    tag: "Quantum key distribution",
     categories: ["Quantum"],
     year: "2026",
     description:
-      "Two NumPy simulators: quantum key distribution with an eavesdropper (quantum-shield), and feature selection with QAOA (Quantum-Feature-Selection).",
-    metric: { value: "127", label: "unit tests in quantum-shield" },
+      "Simulator of quantum key distribution that shows how an eavesdropper is detected, with the BB84, B92 and E91 protocols.",
+    metric: { value: "127", label: "automated tests" },
     problem:
-      "Quantum projects are easy to oversell. I wanted simulations whose results can be checked against theory, exact solutions and classical baselines.",
+      "In quantum key distribution, listening to the channel disturbs it. The question is how reliably this shows up when the channel is also noisy and the sample is small.",
     approach:
-      "quantum-shield simulates the BB84, B92 and E91 protocols with channel noise and an intercept-resend attack. Quantum-Feature-Selection writes feature selection as a QUBO, solves it with a QAOA circuit simulated in NumPy, and compares it with exact enumeration and classical methods.",
+      "I simulate the sender, the receiver and an intercept-resend attacker on real circuits, then add channel and detector noise. The measured error rate decides whether the key is kept. Results are checked against theory and against Qiskit.",
     architecture: [
       "NumPy state-vector simulator",
-      "QKD protocols, noise and attack",
-      "QUBO and QAOA circuit",
-      "Exact and classical baselines",
-      "Statistical analysis",
+      "BB84, B92 and E91 protocols",
+      "Channel noise and intercept-resend attack",
+      "Error rate, confidence interval and abort rule",
+      "Cross-checks with Qiskit and Qiskit Aer",
     ],
     results: [
       "Measured error rate under a full attack: 24.96%, against 25% in theory",
-      "366 of 366 cross-checks against Qiskit and Qiskit Aer passed for quantum-shield",
-      "QAOA found the exact optimum on all 10 data splits, on a small 8-variable problem",
+      "366 of 366 cross-checks against Qiskit and Qiskit Aer passed",
     ],
     limitations: [
       "Everything runs on a classical simulator, not on quantum hardware",
-      "No quantum advantage: exact enumeration finds the same feature subset faster",
-      "quantum-shield stops before error correction and never produces a usable secret key",
+      "It stops before error correction and never produces a usable secret key",
     ],
-    stack: ["Python", "NumPy", "Qiskit", "scikit-learn", "SciPy"],
+    stack: ["Python", "NumPy", "SciPy", "Qiskit"],
     demo: "Three real BB84 simulations: no eavesdropper, a partial attack and a full attack.",
     images: [
       {
         src: "/projects/quantum-qber.webp",
         alt: "Quantum bit error rate rising linearly with interception probability, matching theory",
-        caption:
-          "quantum-shield: the measured error rate follows theory as interception increases.",
+        caption: "The measured error rate follows theory as interception increases.",
         width: 1440,
         height: 520,
       },
-      {
-        src: "/projects/quantum-feature-selection.webp",
-        alt: "ROC-AUC of QAOA feature selection compared with classical methods over ten splits",
-        caption:
-          "Quantum-Feature-Selection: test ROC-AUC against classical methods, over ten splits.",
-        width: 1440,
-        height: 563,
-      },
     ],
-    links: [
-      { label: "quantum-shield", url: `${GITHUB}/quantum-shield` },
-      { label: "Quantum-Feature-Selection", url: `${GITHUB}/Quantum-Feature-Selection` },
-    ],
+    links: [{ label: "Code", url: `${GITHUB}/quantum-shield` }],
   },
   {
     slug: "deepguard",
@@ -724,6 +710,48 @@ export const PROJECTS: Project[] = [
       },
     ],
     links: [{ label: "Code", url: `${GITHUB}/quantum-combinatorial-optimization` }],
+  },
+  {
+    slug: "quantum-feature-selection",
+    title: "Quantum Feature Selection",
+    tag: "QAOA · Machine learning",
+    categories: ["Quantum", "Machine Learning"],
+    year: "2026",
+    description:
+      "Chooses the most useful features of a breast cancer dataset with a simulated QAOA circuit, and compares the result with classical methods.",
+    metric: { value: "10/10", label: "data splits where QAOA found the exact optimum" },
+    problem:
+      "Fewer features make a model easier to read, but the number of possible subsets grows very fast. I wanted to see whether a quantum algorithm adds anything here.",
+    approach:
+      "Choosing 4 features out of 8 is written as a QUBO that rewards relevance and penalizes redundancy. A QAOA circuit simulated in NumPy solves it. The same splits and classifiers are used for exact enumeration, simulated annealing, mutual information and RFE.",
+    architecture: [
+      "Breast Cancer Wisconsin data",
+      "8 candidate features from training data only",
+      "QUBO and QAOA circuit",
+      "Exact and classical baselines",
+      "Three classifiers over ten splits",
+    ],
+    results: [
+      "QAOA found the exact optimum on all 10 data splits, on a small 8-variable problem",
+      "Average test ROC-AUC of 0.984 with 4 features, against 0.991 with all 30",
+    ],
+    limitations: [
+      "No quantum advantage: exact enumeration finds the same subset faster",
+      "Everything runs on a classical simulator, not on quantum hardware",
+      "RFE, a classical method, reaches a similar ROC-AUC of 0.985",
+    ],
+    stack: ["Python", "NumPy", "SciPy", "scikit-learn", "pandas"],
+    demo: "A real run on the simulator: the circuit is tuned step by step, then measured 1,024 times.",
+    images: [
+      {
+        src: "/projects/quantum-feature-selection.webp",
+        alt: "ROC-AUC of QAOA feature selection compared with classical methods over ten splits",
+        caption: "Test ROC-AUC against classical methods, over ten splits.",
+        width: 1440,
+        height: 563,
+      },
+    ],
+    links: [{ label: "Code", url: `${GITHUB}/Quantum-Feature-Selection` }],
   },
   {
     slug: "careerforge-ai",
