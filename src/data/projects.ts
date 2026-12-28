@@ -219,6 +219,67 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "graph-based-intrusion-detection",
+    title: "GraphGuard AI",
+    tag: "Graph ML · Cybersecurity",
+    categories: ["Machine Learning"],
+    year: "2026",
+    description:
+      "Network intrusion detection with graph neural networks: a controlled comparison with classical models, and a web platform to analyse traffic and explain each alert.",
+    metric: { value: "0.997", label: "PR-AUC (GAT) on web attacks never seen in training" },
+    problem:
+      "Intrusion detectors often score near 100% because the test data looks like the training data. The real question is whether seeing the network as a graph helps to find attacks the model has never met.",
+    approach:
+      "Each minute of traffic becomes a graph: addresses are nodes and flows are edges. I compare GCN, GraphSAGE and GAT with classical models on the same held-out flows, including whole attack families removed from training. A simple rule that knows the attacker's address serves as a control. The same code runs in the web platform.",
+    architecture: [
+      "CIC-IDS2017 flows, cleaned and split by whole minutes",
+      "One directed graph per minute, without addresses as model inputs",
+      "Nine classifiers and three anomaly detectors",
+      "SHAP and GNNExplainer, with a test of each explanation",
+      "FastAPI, PostgreSQL and a 13-page React interface",
+    ],
+    results: [
+      "PR-AUC on unseen web attacks, mean of 3 seeds: 0.997 for GAT, 0.918 for Random Forest and 0.890 for XGBoost",
+      "150 binary and 27 multiclass runs, saved in the repository",
+      "Trained models and a demo file are included, so the platform runs without training",
+    ],
+    limitations: [
+      "One address attacks one server in all the data, and the simple address rule already reaches 0.986 on the same test",
+      "When a port scan is spread over 256 addresses, GAT falls from 0.988 to 0.742",
+      "Alert thresholds do not carry over: the graph models rank an unseen port scan well but miss most of it",
+      "Only three of the eight CIC-IDS2017 files were used, and nothing was tested on live traffic",
+    ],
+    stack: [
+      "Python",
+      "PyTorch Geometric",
+      "scikit-learn",
+      "XGBoost",
+      "SHAP",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+    ],
+    demo: "The platform on its included demo file: GAT detection, the network graph, one explanation and the model comparison. Waiting time is cut.",
+    images: [
+      {
+        src: "/projects/intrusion-graph.webp",
+        alt: "Network graph of one minute of traffic with the attacking addresses in orange",
+        caption: "One minute of traffic as a graph. Addresses with malicious flows are orange.",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/intrusion-comparison.webp",
+        alt: "PR-AUC of ten methods on unseen web attacks, with GAT first",
+        caption: "Every model on the same unseen web attacks, including the control rule.",
+        width: 1440,
+        height: 900,
+      },
+    ],
+    links: [{ label: "Code", url: `${GITHUB}/graph-based-intrusion-detection` }],
+  },
+  {
     slug: "deep-rl-dqn",
     title: "Deep RL: DQN & Extensions",
     tag: "Reinforcement Learning",
