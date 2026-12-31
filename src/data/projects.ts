@@ -280,6 +280,67 @@ export const PROJECTS: Project[] = [
     links: [{ label: "Code", url: `${GITHUB}/graph-based-intrusion-detection` }],
   },
   {
+    slug: "doculens",
+    title: "DocuLens",
+    tag: "Document AI · Full stack",
+    categories: ["NLP & RAG", "Computer Vision"],
+    year: "2026",
+    description:
+      "Local-first document intelligence: reads invoices, receipts, orders, contracts and claims in English, French and Arabic, and shows where on the page every value was found.",
+    metric: { value: "0.77", label: "F1 on 80 unseen US contracts" },
+    problem:
+      "Tools that extract data from documents often send every page to a paid service and return values without saying where they came from. Checking the result then takes as long as typing it.",
+    approach:
+      "DocuLens runs on one laptop and treats checking as the main task. Digital PDFs are read directly, scans go through local OCR. Rules find the fields and keep the words they came from, so choosing a field highlights its source. A person corrects, approves or rejects each document, and every change stays in the history. Accuracy is measured on public documents set apart before the rules were changed.",
+    architecture: [
+      "React and TypeScript review workspace",
+      "FastAPI with SQLAlchemy, on SQLite or PostgreSQL",
+      "Separate worker with a job queue, retries and crash recovery",
+      "PyMuPDF for digital PDFs, Tesseract for scans, optional ONNX reader for photos",
+      "Export to Excel, CSV and JSON",
+    ],
+    results: [
+      "F1 on 80 unseen contracts: 0.772, from 0.617 for the first version",
+      "F1 on 100 photographed Egyptian receipts: 0.781 with the optional photo reader, 0.553 without it",
+      "More than 570 automated tests, including browser tests that restart the application and block the network",
+    ],
+    limitations: [
+      "Accuracy on invoices from real suppliers, on insurance claims and on Arabic documents other than receipts is not established",
+      "Extraction follows rules, so a label with an unknown wording is missed",
+      "Confidence scores are heuristics, not probabilities",
+      "One user on one computer: there are no accounts",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "Tesseract",
+      "PyMuPDF",
+      "ONNX Runtime",
+      "React",
+      "TypeScript",
+      "Playwright",
+    ],
+    demo: "Recorded locally at normal speed with fictional documents. The scan and the Arabic invoice were read beforehand.",
+    images: [
+      {
+        src: "/projects/doculens-review.webp",
+        alt: "DocuLens review page with a scanned claim form and the claimed amount highlighted on it",
+        caption: "Review: the selected amount is highlighted on the scanned form.",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/doculens-arabic.webp",
+        alt: "DocuLens review page with an Arabic invoice and its extracted fields",
+        caption: "A printed Arabic invoice, with values shown right to left.",
+        width: 1440,
+        height: 900,
+      },
+    ],
+    links: [{ label: "Code", url: `${GITHUB}/doculens` }],
+  },
+  {
     slug: "deep-rl-dqn",
     title: "Deep RL: DQN & Extensions",
     tag: "Reinforcement Learning",
